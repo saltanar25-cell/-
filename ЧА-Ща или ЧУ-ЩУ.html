@@ -62,6 +62,7 @@ function render() {
     });
     return;
   }
+  document.getElementById('score').textContent = correct;
   const q = QUESTIONS[current];
   document.getElementById('word').innerHTML = q.word.replace('_', '<span class="blank">?</span>');
   document.getElementById('current').textContent = current + 1;

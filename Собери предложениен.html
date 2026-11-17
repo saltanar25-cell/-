@@ -54,6 +54,7 @@ const QUESTIONS = [
 
 let current = 0, correct = 0, wrong = 0, startTime = Date.now();
 let answer = [];
+let checking = false;
 
 function shuffle(arr) {
   const a = [...arr];
@@ -73,7 +74,9 @@ function render() {
     });
     return;
   }
+  document.getElementById('score').textContent = correct;
   const q = QUESTIONS[current];
+  checking = false;
   answer = [];
   document.getElementById('current').textContent = current + 1;
   document.getElementById('progress').style.width = (current / QUESTIONS.length * 100) + '%';
@@ -90,7 +93,7 @@ function renderBuild() {
     const btn = document.createElement('button');
     btn.className = 'word-btn in-answer';
     btn.textContent = word;
-    btn.onclick = () => { answer.splice(idx, 1); renderBuild(); renderPool(); };
+    btn.onclick = () => { if (checking) return; answer.splice(idx, 1); renderBuild(); renderPool(); };
     area.appendChild(btn);
   });
   document.getElementById('checkBtn').disabled = answer.length === 0;
@@ -108,12 +111,16 @@ function renderPool(words) {
     const btn = document.createElement('button');
     btn.className = 'word-btn';
     btn.textContent = word;
-    btn.onclick = () => { answer.push(word); renderBuild(); renderPool(shuffle(QUESTIONS[current].words)); };
+    btn.onclick = () => { if (checking) return; answer.push(word); renderBuild(); renderPool(shuffle(QUESTIONS[current].words)); };
     pool.appendChild(btn);
   });
 }
 
 function check() {
+  if (checking || current >= QUESTIONS.length) return;
+  checking = true;
+  document.getElementById('checkBtn').disabled = true;
+  document.querySelectorAll('.word-btn').forEach(btn => { btn.disabled = true; });
   const q = QUESTIONS[current];
   const userAnswer = answer.join(' ');
   const feedback = document.getElementById('feedback');
