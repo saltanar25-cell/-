@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Открытый урок • Обратная связь: Герои-космонавты РК, 8 класс</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Библиотека для генерации рабочего QR-кода -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d6a7a 45%, #c5c9b8 100%);
+            min-height: 100vh;
+        }
+        .coffee-cup-sleeve {
+            background: linear-gradient(180deg, #c6a682 0%, #b08d67 100%);
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 0 6px 12px rgba(0,0,0,0.18);
+        }
+        .sticky-note {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            position: relative;
+        }
+        .sticky-note:hover {
+            transform: translateY(-4px) rotate(0.5deg);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.15);
+        }
+        .sticky-note::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.12) 50%);
+            border-top-left-radius: 4px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+    <!-- Верхняя панель управления и QR-блок -->
+    <header class="max-w-6xl mx-auto pt-6 px-4 sm:px-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/40 overflow-hidden">
+            <!-- Заголовок в космическом стиле -->
+            <div class="bg-gradient-to-r from-[#1b365d] via-[#275c73] to-[#2e7d82] px-6 py-6 text-center relative overflow-hidden">
+                <!-- Декоративные звезды -->
+                <div class="absolute top-3 left-6 text-amber-300/60 text-xl select-none">✦</div>
+                <div class="absolute bottom-3 right-10 text-amber-300/60 text-lg select-none">✧</div>
+                <div class="absolute top-4 right-1/4 text-white/30 text-sm select-none">★</div>
+
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold tracking-wider uppercase mb-2 border border-amber-300/30">
+                    Открытый урок • Обратная связь
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-amber-100 tracking-tight drop-shadow">
+                    Герои-космонавты РК, 8 класс
+                </h1>
+                <p class="text-teal-100/90 text-sm sm:text-base mt-1">
+                    Интерактивная рефлексия для коллег • Оставьте свой стикер на общей доске
+                </p>
+            </div>
+
+            <!-- Секция с виртуальным стаканом кофе и рабочим QR-кодом -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#f8f6f0]">
+                
+                <!-- Левая колонка: Стаканчик кофе с живым QR-кодом -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative flex flex-col items-center">
+                        <!-- Пар над кофе -->
+                        <div class="flex gap-2 mb-1 opacity-60 animate-float">
+                            <span class="w-1 h-4 bg-slate-400 rounded-full"></span>
+                            <span class="w-1 h-6 bg-slate-400 rounded-full -mt-1"></span>
+                            <span class="w-1 h-4 bg-slate-400 rounded-full"></span>
+                        </div>
+                        <!-- Крышка стакана -->
+                        <div class="w-56 h-5 bg-[#edeae2] rounded-t-xl border border-slate-300 shadow-sm"></div>
+                        <div class="w-60 h-3 bg-[#e2dfd5] rounded-full border border-slate-300 shadow"></div>
+                        
+                        <!-- Тело стакана и манжета с QR-кодом -->
+                        <div class="w-52 bg-gradient-to-b from-[#f4f1ea] to-[#e6e1d5] pt-3 pb-5 px-3 rounded-b-3xl border-x border-b border-slate-300 shadow-xl flex flex-col items-center">
+                            <div class="coffee-cup-sleeve w-full py-3.5 px-3 rounded-xl flex flex-col items-center justify-center border border-[#9e7b56]">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-950 mb-1.5">
+                                    Сканируй QR-код
+                                </span>
+                                <!-- Контейнер для реального QR-кода -->
+                                <div class="bg-white p-2.5 rounded-xl shadow-inner border border-amber-900/20">
+                                    <div id="qrcode" class="flex items-center justify-center"></div>
+                                </div>
+                                <span id="qrStatusText" class="text-[10px] text-amber-950/80 mt-1.5 font-medium text-center">
+                                    Наведите камеру телефона
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Настройка ссылки для QR-кода (если учитель хочет вставить свою публичную ссылку) -->
+                    <div class="mt-4 w-full max-w-xs">
+                        <button onclick="toggleLinkEditor()" class="w-full text-xs text-slate-600 hover:text-slate-900 underline flex items-center justify-center gap-1 py-1">
+                            ⚙️ Указать другую ссылку для QR-кода
+                        </button>
+                        <div id="linkEditorBox" class="hidden mt-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                                Вставьте ссылку (после нажатия «Поделиться»):
+                            </label>
+                            <div class="flex gap-1.5">
+                                <input type="url" id="customUrlInput" placeholder="https://..." 
+                                    class="w-full text-xs px-2.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <button onclick="updateQRCodeFromInput()" 
+                                    class="px-3 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-xl shrink-0 transition">
+                                    ОК
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Инструкция и быстрая кнопка добавления стикера -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center text-sm font-extrabold">?</span>
+                            Как оставить отзыв об уроке:
+                        </h2>
+                        <ol class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-teal-700">1.</span>
+                                <span>Отсканируйте <b>QR-код на стакане кофе</b> (или нажмите кнопку ниже, если вы уже на странице).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-teal-700">2.</span>
+                                <span>Вам автоматически выпадет один из <b>6 вопросов</b> (сектор можно сменить вручную).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-teal-700">3.</span>
+                                <span>Напишите короткий ответ — <b>имя указывать необязательно</b>.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-teal-700">4.</span>
+                                <span>Ваш стикер сразу появится на общей доске в нужном секторе!</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="openFeedbackModal(null)" 
+                            class="flex-1 py-3.5 px-6 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold rounded-2xl shadow-lg shadow-orange-500/25 transition transform active:scale-95 flex items-center justify-center gap-2 text-base">
+                            <span>✍️ Ответить на вопрос (случайный сектор)</span>
+                        </button>
+                        <button onclick="copyShareLink()" 
+                            class="py-3.5 px-5 bg-white hover:bg-slate-50 text-slate-700 font-semibold rounded-2xl border border-slate-300 shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                            <span>🔗 Копировать ссылку</span>
+                        </button>
+                    </div>
+
+                    <!-- Памятка по доступу -->
+                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
+                        <span class="text-base leading-none">💡</span>
+                        <p>
+                            <b>Доступ для коллег:</b> Если вы открыли этот файл в редакторе, нажмите сверху кнопку <b>«Поделиться» (Share)</b>, откройте доступ по ссылке и вставьте полученную ссылку в поле под стаканом, чтобы QR-код вёл прямо на вашу доску.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основная доска с 6 секторами -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow flex items-center gap-2">
+                <span>🚀 Общая доска стикеров</span>
+                <span id="totalStickersBadge" class="text-xs font-bold bg-white/20 text-white px-3 py-1 rounded-full backdrop-blur-sm">
+                    0 отзывов
+                </span>
+            </h2>
+            <div class="flex gap-2">
+                <button onclick="resetDemoStickers()" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-2 rounded-xl backdrop-blur-sm transition">
+                    Очистить доску
+                </button>
+            </div>
+        </div>
+
+        <!-- Сетка из 6 секторов -->
+        <div id="sectorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Секторы рендерятся через JS -->
+        </div>
+    </main>
+
+    <!-- Модальное окно для ответа на вопрос -->
+    <div id="feedbackModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 transform transition-all">
+            <div id="modalHeader" class="px-6 py-5 bg-emerald-100 border-b border-emerald-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modalSectorIcon" class="text-2xl">👍</span>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider opacity-75 block">Выбранный сектор</span>
+                        <h3 id="modalSectorTitle" class="text-lg font-extrabold text-slate-900">УДАЛОСЬ</h3>
+                    </div>
+                </div>
+                <button onclick="closeFeedbackModal()" class="w-9 h-9 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-slate-600 font-bold transition">
+                    ✕
+                </button>
+            </div>
+
+            <form id="feedbackForm" onsubmit="submitSticker(event)" class="p-6 space-y-4">
+                <!-- Переключатель сектора (если коллега хочет сменить выпавший автоматически) -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                        Сменить сектор (по желанию):
+                    </label>
+                    <select id="sectorSelect" onchange="handleSectorChange(this.value)" 
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </select>
+                </div>
+
+                <!-- Текст вопроса -->
+                <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200/80">
+                    <p id="modalQuestionText" class="text-base font-bold text-slate-800">
+                        Что на уроке удалось особенно хорошо?
+                    </p>
+                </div>
+
+                <!-- Поле короткого ответа -->
+                <div>
+                    <label for="answerInput" class="block text-sm font-semibold text-slate-700 mb-1">
+                        Ваш короткий ответ <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea id="answerInput" rows="3" required maxlength="240"
+                        placeholder="Напишите ваши впечатления, идею или пожелание..."
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm resize-none"></textarea>
+                    <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                        <span>Появится на общей доске сразу после отправки</span>
+                        <span id="charCount">0 / 240</span>
+                    </div>
+                </div>
+
+                <!-- Поле имени (необязательно) -->
+                <div>
+                    <label for="authorInput" class="block text-sm font-semibold text-slate-700 mb-1">
+                        Ваше имя <span class="text-slate-400 font-normal">(необязательно)</span>
+                    </label>
+                    <input type="text" id="authorInput" maxlength="40" placeholder="Например: Айгуль С. или Аноним"
+                        class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+                </div>
+
+                <!-- Кнопки отправки -->
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeFeedbackModal()" 
+                        class="w-1/3 py-3 px-4 rounded-2xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition">
+                        Отмена
+                    </button>
+                    <button type="submit" 
+                        class="w-2/3 py-3 px-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-lg shadow-teal-700/20 transition">
+                        Приклеить стикер 📌
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Уведомление (Toast) вместо alert() -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium border border-white/10">
+            <span id="toastIcon">✅</span>
+            <span id="toastMessage">Стикер добавлен на доску!</span>
+        </div>
+    </div>
+
+    <script>
+        // Конфигурация 6 секторов с вопросами для открытого урока
+        const SECTORS = [
+            {
+                id: 'succeeded',
+                title: 'УДАЛОСЬ',
+                question: 'Что на уроке удалось особенно хорошо?',
+                icon: '👍',
+                bgHeader: 'bg-[#a8dfb0]',
+                borderHeader: 'border-[#8bc994]',
+                cardBg: 'bg-[#e8f8ea]',
+                stickerBg: 'bg-[#b8ecc0]',
+                badgeText: 'text-emerald-900'
+            },
+            {
+                id: 'takeaway',
+                title: 'ВОЗЬМУ СЕБЕ',
+                question: 'Что я возьму в свою практику?',
+                icon: '💡',
+                bgHeader: 'bg-[#f8c662]',
+                borderHeader: 'border-[#e0ae4b]',
+                cardBg: 'bg-[#fef7e6]',
+                stickerBg: 'bg-[#fde09b]',
+                badgeText: 'text-amber-950'
+            },
+            {
+                id: 'improve',
+                title: 'УСИЛИТЬ',
+                question: 'Где была точка роста / что можно усилить?',
+                icon: '📈',
+                bgHeader: 'bg-[#f59ea8]',
+                borderHeader: 'border-[#de848e]',
+                cardBg: 'bg-[#fdf0f2]',
+                stickerBg: 'bg-[#fcc2c9]',
+                badgeText: 'text-rose-950'
+            },
+            {
+                id: 'questions',
+                title: 'ВОПРОСЫ',
+                question: 'Какой момент вызвал вопрос?',
+                icon: '❓',
+                bgHeader: 'bg-[#94c5eb]',
+                borderHeader: 'border-[#78add6]',
+                cardBg: 'bg-[#eef6fc]',
+                stickerBg: 'bg-[#bce0fa]',
+                badgeText: 'text-sky-950'
+            },
+            {
+                id: 'useful',
+                title: 'ПОЛЕЗНО ДЛЯ УЧЕНИКОВ',
+                question: 'Что было самым полезным для учеников?',
+                icon: '🎓',
+                bgHeader: 'bg-[#c5a3e0]',
+                borderHeader: 'border-[#ab87c7]',
+                cardBg: 'bg-[#f5effa]',
+                stickerBg: 'bg-[#dec7f2]',
+                badgeText: 'text-purple-950'
+            },
+            {
+                id: 'wish',
+                title: 'ПОЖЕЛАНИЕ',
+                question: 'Одно пожелание учителю',
+                icon: '💌',
+                bgHeader: 'bg-[#f7e279]',
+                borderHeader: 'border-[#dec85d]',
+                cardBg: 'bg-[#fefbe8]',
+                stickerBg: 'bg-[#fcf0a6]',
+                badgeText: 'text-yellow-950'
+            }
+        ];
+
+        // Начальные демонстрационные стикеры для наглядности
+        let stickers = [
+            {
+                id: 1,
+                sectorId: 'succeeded',
+                text: 'Отличная вовлечённость 8 класса при обсуждении полётов Токтара Аубакирова и Талгата Мусабаева!',
+                author: 'Коллега (история)',
+                time: 'Только что'
+            },
+            {
+                id: 2,
+                sectorId: 'takeaway',
+                text: 'Забираю приём с космическим бортовым журналом для рефлексии в конце урока.',
+                author: 'Аноним',
+                time: '2 мин назад'
+            },
+            {
+                id: 3,
+                sectorId: 'useful',
+                text: 'Работа с реальными архивными фактами и связь с современным космодромом Байконур.',
+                author: 'Завуч по УВР',
+                time: '5 мин назад'
+            }
+        ];
+
+        let qrCodeInstance = null;
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            initQRCode();
+            populateSectorSelect();
+            renderBoard();
+
+            // Счетчик символов в форме
+            const answerInput = document.getElementById('answerInput');
+            answerInput.addEventListener('input', () => {
+                document.getElementById('charCount').textContent = `${answerInput.value.length} / 240`;
+            });
+
+            // Если в URL есть параметр ?scan=1 (переход по QR-коду), сразу открываем случайный вопрос
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('scan') === '1') {
+                const specificSector = urlParams.get('sector');
+                openFeedbackModal(specificSector || null);
+            }
+        };
+
+        // Генерация рабочего QR-кода
+        function initQRCode(customUrl) {
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+
+            // Формируем URL с параметром ?scan=1, чтобы при сканировании сразу открывался вопрос
+            let targetUrl = customUrl;
+            if (!targetUrl) {
+                const currentUrl = new URL(window.location.href);
+                currentUrl.searchParams.set('scan', '1');
+                targetUrl = currentUrl.toString();
+            }
+
+            // Если страница открыта локально (srcdoc / blob / about:blank), ставим понятный резерв и подсказку
+            if (targetUrl.startsWith('about:') || targetUrl.startsWith('blob:') || targetUrl.startsWith('data:')) {
+                targetUrl = 'https://edu-feedback-rk.example.com/kosmos-8-klass?scan=1';
+                document.getElementById('qrStatusText').textContent = 'Нажмите «Поделиться» и вставьте ссылку ниже';
+            } else {
+                document.getElementById('qrStatusText').textContent = 'Наведите камеру телефона';
+            }
+
+            qrCodeInstance = new QRCode(qrContainer, {
+                text: targetUrl,
+                width: 148,
+                height: 148,
+                colorDark: '#1e293b',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        function toggleLinkEditor() {
+            const box = document.getElementById('linkEditorBox');
+            box.classList.toggle('hidden');
+        }
+
+        function updateQRCodeFromInput() {
+            const input = document.getElementById('customUrlInput').value.trim();
+            if (!input) {
+                showToast('Введите корректную ссылку', '⚠️');
+                return;
+            }
+            try {
+                const parsedUrl = new URL(input);
+                parsedUrl.searchParams.set('scan', '1');
+                initQRCode(parsedUrl.toString());
+                showToast('QR-код обновлён! Проверьте камерой телефона', '📱');
+                document.getElementById('linkEditorBox').classList.add('hidden');
+            } catch (e) {
+                showToast('Ссылка должна начинаться с https://', '⚠️');
+            }
+        }
+
+        // Заполнение выпадающего списка секторов в модальном окне
+        function populateSectorSelect() {
+            const select = document.getElementById('sectorSelect');
+            select.innerHTML = SECTORS.map(s => 
+                `<option value="${s.id}">${s.icon} ${s.title} — ${s.question}</option>`
+            ).join('');
+        }
+
+        // Открытие модального окна (если sectorId не передан — выбирается один из 6 случайно)
+        function openFeedbackModal(sectorId) {
+            const chosenSector = sectorId 
+                ? SECTORS.find(s => s.id === sectorId) || SECTORS[0]
+                : SECTORS[Math.floor(Math.random() * SECTORS.length)];
+
+            applySectorToModal(chosenSector);
+            document.getElementById('sectorSelect').value = chosenSector.id;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('charCount').textContent = '0 / 240';
+            document.getElementById('feedbackModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('answerInput').focus(), 100);
+        }
+
+        function handleSectorChange(newSectorId) {
+            const sector = SECTORS.find(s => s.id === newSectorId);
+            if (sector) applySectorToModal(sector);
+        }
+
+        function applySectorToModal(sector) {
+            const header = document.getElementById('modalHeader');
+            header.className = `px-6 py-5 border-b flex items-center justify-between ${sector.bgHeader} ${sector.borderHeader}`;
+            document.getElementById('modalSectorIcon').textContent = sector.icon;
+            document.getElementById('modalSectorTitle').textContent = sector.title;
+            document.getElementById('modalQuestionText').textContent = sector.question;
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').classList.add('hidden');
+        }
+
+        // Добавление нового стикера
+        function submitSticker(event) {
+            event.preventDefault();
+            const sectorId = document.getElementById('sectorSelect').value;
+            const text = document.getElementById('answerInput').value.trim();
+            const authorRaw = document.getElementById('authorInput').value.trim();
+
+            if (!text) return;
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+            const newSticker = {
+                id: Date.now(),
+                sectorId: sectorId,
+                text: text,
+                author: authorRaw || 'Коллега (анонимно)',
+                time: timeStr
+            };
+
+            stickers.unshift(newSticker);
+            renderBoard();
+            closeFeedbackModal();
+            showToast('Ваш стикер появился на доске!', '📌');
+        }
+
+        // Отрисовка всех 6 секторов и стикеров внутри них
+        function renderBoard() {
+            const grid = document.getElementById('sectorsGrid');
+            document.getElementById('totalStickersBadge').textContent = `${stickers.length} ${getNoun(stickers.length, 'отзыв', 'отзыва', 'отзывов')}`;
+
+            grid.innerHTML = SECTORS.map(sector => {
+                const sectorStickers = stickers.filter(st => st.sectorId === sector.id);
+
+                const stickersHtml = sectorStickers.length > 0
+                    ? sectorStickers.map(st => `
+                        <div class="sticky-note ${sector.stickerBg} p-4 rounded-2xl shadow-sm border border-black/5">
+                            <p class="text-sm text-slate-800 font-medium leading-snug break-words">
+                                ${escapeHtml(st.text)}
+                            </p>
+                            <div class="mt-3 pt-2 border-t border-black/10 flex items-center justify-between text-[11px] text-slate-600 font-medium">
+                                <span>👤 ${escapeHtml(st.author)}</span>
+                                <span>${st.time}</span>
+                            </div>
+                        </div>
+                    `).join('')
+                    : `
+                        <div class="text-center py-8 px-4 border-2 border-dashed border-slate-300/80 rounded-2xl text-slate-400 text-xs">
+                            Пока нет стикеров в этом секторе.<br>Будьте первым!
+                        </div>
+                    `;
+
+                return `
+                    <section class="${sector.cardBg} rounded-3xl shadow-xl border border-white/60 overflow-hidden flex flex-col">
+                        <!-- Шапка сектора -->
+                        <div class="${sector.bgHeader} ${sector.borderHeader} border-b px-5 py-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl">${sector.icon}</span>
+                                <div>
+                                    <h3 class="font-extrabold text-sm sm:text-base tracking-tight ${sector.badgeText}">
+                                        ${sector.title}
+                                    </h3>
+                                    <p class="text-xs opacity-85 font-medium ${sector.badgeText}">
+                                        ${sector.question}
+                                    </p>
+                                </div>
+                            </div>
+                            <button onclick="openFeedbackModal('${sector.id}')" title="Добавить стикер в этот сектор"
+                                class="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-slate-800 font-extrabold text-lg flex items-center justify-center shadow-sm transition transform hover:scale-105 shrink-0">
+                                +
+                            </button>
+                        </div>
+
+                        <!-- Список стикеров -->
+                        <div class="p-4 space-y-3 flex-1">
+                            ${stickersHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        function resetDemoStickers() {
+            stickers = [];
+            renderBoard();
+            showToast('Доска очищена и готова к открытому уроку', '🧹');
+        }
+
+        function copyShareLink() {
+            const currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.set('scan', '1');
+            const textToCopy = currentUrl.toString();
+
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Ссылка скопирована в буфер обмена!', '🔗');
+        }
+
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function getNoun(number, one, two, five) {
+            let n = Math.abs(number);
+            n %= 100;
+            if (n >= 5 && n <= 20) return five;
+            n %= 10;
+            if (n === 1) return one;
+            if (n >= 2 && n <= 4) return two;
+            return five;
+        }
+    </script>
+</body>
+</html>
